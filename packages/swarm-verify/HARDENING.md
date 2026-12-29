@@ -4,7 +4,7 @@
 
 > This file was generated automatically by the hardening agent.
 
-**Policy SHA:** `d636be7e43ef829af6e853da6b3c7566db9f72fe`
+**Policy SHA:** `374911c4be584df24e6da57af2d990570ef0f859`
 
 **Test Policy SHA:** `843adf9e4b8f85d0c08b27b9d0b09dd094b54702`
 
@@ -16,7 +16,7 @@ Action **moonrunnerkc--swarm-orchestrator--packages--swarm-verify/v15.0.0** was 
 
 ### unpinned-uses (severity: high)
 
-In action.yml, a composite action step uses a mutable tag instead of a full 40-character commit SHA: `uses: actions/setup-node@v4`.
+The composite action step 'uses: actions/setup-node@v4' points to a mutable tag, not a full 40-character commit SHA. Pin it to a commit SHA and keep the tag in a trailing comment.
 
 Locations:
 
@@ -30,5 +30,5 @@ Locations:
 
 **Notes:**
 
-Pinned actions/setup-node@v4 to 49933ea5288caeca8642d1e84afbd3f7d6820020 # v4 in action.yml. Verify step already uses env vars; left unchanged.
+Pinned actions/setup-node@v4 to 49933ea5288caeca8642d1e84afbd3f7d6820020 (# v4) in action.yml. The Verify step already passes inputs through env, so no other changes were needed.
 
